@@ -1,0 +1,8 @@
+# Không lưu khóa, mật khẩu, tệp môi trường, gói cài đặt, kết quả build
+.env
+.env.*
+node_modules/
+dist/
+build/
+*.log
+.DS_Store
