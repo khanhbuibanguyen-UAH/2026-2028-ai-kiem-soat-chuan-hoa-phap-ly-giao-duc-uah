@@ -6,3 +6,13 @@ dist/
 build/
 *.log
 .DS_Store
+
+# Tệp ứng dụng xuất ra có dữ liệu sinh viên: không đưa lên kho công khai
+*.csv
+uah-lcht-saoluu-*.json
+ho-so-*.json
+khaibao_ai*.json
+PhieuNhanXet_*.docx
+PhieuNhanXet_*.zip
+HoSoXuLy_*.zip
+BaoCao_TruyVetLienNganh.docx
