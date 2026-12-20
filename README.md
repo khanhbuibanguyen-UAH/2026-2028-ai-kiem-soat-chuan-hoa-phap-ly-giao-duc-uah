@@ -75,12 +75,25 @@ Thư mục mẫu có sẵn tên thư mục từng sản phẩm, tải tại tran
 - Văn bản pháp lý, điều khoản FIDIC và thông tin sự kiện có ghi tình trạng kiểm chứng; cần đối chiếu văn bản gốc trước khi trích dẫn trong văn bản chính thức.
 - Giá trị bằng tiền trong bảng tính truy vết chỉ tính từ số liệu người dùng nhập; ứng dụng không có số liệu thị trường.
 
+## Kiểm thử tự động
+
+Thư mục `tests/` có bộ kiểm thử Playwright cho phần tính điểm Đồ án NT7 (cổng giai đoạn, tổng điểm, bậc chữ, mức tối thiểu 5,0, đề nghị tiếp tục, nhập điểm có dấu phẩy) và phần xuất Word (phiếu nhận xét một sinh viên, cả lớp, .zip, báo cáo truy vết liên ngành). Bộ kiểm thử chạy không cần Internet: JSZip được lấy từ `node_modules` thay cho cdnjs.
+
+```
+npm install
+npx playwright install chromium
+npm test
+```
+
+Có thể dùng Chrome sẵn trên máy thay cho Chromium của Playwright: `CHROME_PATH=/duong/dan/toi/chrome npm test`.
+
 ## Tệp trong kho
 
 | Tệp | Nội dung |
 |---|---|
 | `index.html` | Toàn bộ ứng dụng |
 | `mau/BaoCao_TruyVetLienNganh_mau.docx` | Báo cáo truy vết liên ngành mẫu, tạo từ hồ sơ thử; tên sinh viên trong báo cáo là dữ liệu giả |
+| `tests/`, `playwright.config.js`, `package.json` | Bộ kiểm thử tự động (Playwright) cho tính điểm NT7 và xuất Word |
 | `.gitignore` | Loại trừ khóa, tệp môi trường, gói cài đặt, kết quả build và tệp xuất có dữ liệu sinh viên |
 
 Kho chưa có tệp giấy phép sử dụng.

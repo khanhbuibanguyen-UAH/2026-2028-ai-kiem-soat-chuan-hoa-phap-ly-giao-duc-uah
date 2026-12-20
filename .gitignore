@@ -16,3 +16,7 @@ PhieuNhanXet_*.docx
 PhieuNhanXet_*.zip
 HoSoXuLy_*.zip
 BaoCao_TruyVetLienNganh.docx
+
+# Kết quả chạy kiểm thử
+test-results/
+playwright-report/

@@ -1054,10 +1054,10 @@ footer b{color:var(--ink-2)}
       <h2>Bậc điểm chữ và các tỷ lệ tra soát (đồ án TTN 2026)</h2>
       <p class="small muted">Mốc bậc lấy tham khảo từ thang điểm chữ của Thông tư 08/2021/TT-BGDĐT (A từ 8,5; B từ 7,0; C từ 5,5; D từ 4,0; F dưới 4,0) qua nguồn tra cứu thứ cấp, chưa đối chiếu với văn bản gốc. Bậc chỉ để hiển thị; ranh giới tiếp tục hay dừng là điểm tối thiểu và cổng giai đoạn (Tài liệu hướng dẫn NT7, mục 7). Sửa mốc cho đúng quy định của Khoa rồi lưu.</p>
       <div class="form-grid bd-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-        <label class="f">Bậc A từ<input type="number" id="bd-A" step="0.1" min="0" max="10"></label>
-        <label class="f">Bậc B từ<input type="number" id="bd-B" step="0.1" min="0" max="10"></label>
-        <label class="f">Bậc C từ<input type="number" id="bd-C" step="0.1" min="0" max="10"></label>
-        <label class="f">Bậc D từ (dưới mốc này là F)<input type="number" id="bd-D" step="0.1" min="0" max="10"></label>
+        <label class="f">Bậc A từ<input type="text" inputmode="decimal" autocomplete="off" id="bd-A"></label>
+        <label class="f">Bậc B từ<input type="text" inputmode="decimal" autocomplete="off" id="bd-B"></label>
+        <label class="f">Bậc C từ<input type="text" inputmode="decimal" autocomplete="off" id="bd-C"></label>
+        <label class="f">Bậc D từ (dưới mốc này là F)<input type="text" inputmode="decimal" autocomplete="off" id="bd-D"></label>
       </div>
       <div class="btns" style="margin-top:12px;align-items:center"><button class="btn primary" type="button" id="bdSave">Lưu mốc bậc</button><button class="btn" type="button" id="bdReset">Đặt lại mốc tham khảo</button><span class="chip" id="bdState"></span></div>
       <div id="bdHelp"></div>
@@ -1087,7 +1087,7 @@ footer b{color:var(--ink-2)}
       <h2>Đồ án NT7: cổng giai đoạn và điểm thành phần</h2>
       <p class="small muted">Tài liệu hướng dẫn NT7 (mục 7): nếu giai đoạn trước dưới một nửa điểm thì không được làm giai đoạn tiếp theo. Điểm các giai đoạn: GĐ1 2,5; GĐ2 3,0; GĐ3 4,5. Hai tài liệu không chia điểm thành phần trong từng giai đoạn; khung điểm thành phần dưới đây chỉ là đề xuất, chưa được Bộ môn ban hành, mặc định tắt.</p>
       <div class="form-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-        <label class="f">Tỷ lệ cổng (0,5 là một nửa điểm giai đoạn)<input type="number" id="nt7Gate" min="0" max="1" step="0.05"></label>
+        <label class="f">Tỷ lệ cổng (0,5 là một nửa điểm giai đoạn)<input type="text" inputmode="decimal" autocomplete="off" id="nt7Gate"></label>
         <label class="commit" style="align-self:end"><input type="checkbox" id="nt7SubOn"><span>Bật điểm thành phần khi chấm (khung đề xuất)</span></label>
       </div>
       <div id="nt7SubBox" style="display:grid;gap:12px;margin-top:12px"></div>
@@ -1097,7 +1097,7 @@ footer b{color:var(--ink-2)}
       <h2>Ngưỡng đồ án TTN 2026</h2>
       <p class="small muted">Dùng cho trang Đồ án TTN 2026 để đề nghị sinh viên có được tiếp tục đồ án tốt nghiệp hay không. Thang điểm hội đồng là 10. Ngưỡng áp dụng cho trùng lặp và nguồn chưa khai báo; việc dùng AI không bị trừ điểm. Giá trị ban đầu lấy bằng ngưỡng chung; Khoa đặt số liệu riêng rồi bấm Lưu.</p>
       <div class="form-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-        <label class="f">Điểm hội đồng tối thiểu (thang 10)<input type="number" id="ttMin" min="0" max="10" step="0.1"></label>
+        <label class="f">Điểm hội đồng tối thiểu (thang 10)<input type="text" inputmode="decimal" autocomplete="off" id="ttMin"></label>
         <span></span>
         <label class="f">Trùng lặp, cần xem xét (%)<input type="number" id="ttCpW" min="0" max="100"></label>
         <label class="f">Trùng lặp, cảnh báo cao (%)<input type="number" id="ttCpC" min="0" max="100"></label>
@@ -2185,10 +2185,10 @@ function openCouncil(id){
   const s = S.subs.find(x => x.id === id); if (!s) return; const c = s.council || {}, vt = c.vote || {}, ttn = s.type === TTN, N = S.settings.nt7, st = c.stages || {}, sb = c.sub || {};
   const stage = ttn ? "Chấm hội đồng đồ án NT7 (ba giai đoạn)" : "Kết quả hội đồng";
   const stageHtml = ttn ? NT7_STAGES.map(g => { const names = NT7_SUB_NAMES[g.k], mx = N.sub[g.k];
-    const subs = N.subOn ? `<div class="small muted" style="grid-column:1/-1">Điểm thành phần: khung đề xuất, chưa được Bộ môn ban hành</div>${names.map((nm, i) => `<label class="f">${esc(nm)} (tối đa ${fmtS(mx[i])})<input type="number" id="cmS-${g.k}-${i}" min="0" max="${mx[i]}" step="0.05" value="${(sb[g.k] || [])[i] ?? ""}"></label>`).join("")}` : "";
+    const subs = N.subOn ? `<div class="small muted" style="grid-column:1/-1">Điểm thành phần: khung đề xuất, chưa được Bộ môn ban hành</div>${names.map((nm, i) => `<label class="f">${esc(nm)} (tối đa ${fmtS(mx[i])})<input type="text" inputmode="decimal" autocomplete="off" id="cmS-${g.k}-${i}" value="${(sb[g.k] || [])[i] ?? ""}"></label>`).join("")}` : "";
     return `<div style="grid-column:1/-1;border:1px solid var(--line);border-radius:8px;padding:10px;display:grid;gap:8px"><div><b>${g.short}: ${esc(g.name)}</b> <span class="muted small">(tối đa ${fmtS(g.max)} điểm; nộp ${esc(g.due)})</span></div>
-      <div class="form-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label class="f">Điểm ${g.short} (0 đến ${fmtS(g.max)})<input type="number" id="cmG-${g.k}" min="0" max="${g.max}" step="0.05" value="${st[g.k] ?? ""}" ${N.subOn ? "readonly" : ""}></label>${subs}</div></div>`; }).join("") + `<div class="small" style="grid-column:1/-1"><b>Tổng điểm đồ án:</b> <span id="cmTotal">—</span> / 10</div>`
-    : `<label class="f">Điểm hội đồng (thang ${TTN_SCALE})<input type="number" id="cmScore" min="0" max="${TTN_SCALE}" step="0.1" value="${c.score ?? ""}"></label>`;
+      <div class="form-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label class="f">Điểm ${g.short} (0 đến ${fmtS(g.max)})<input type="text" inputmode="decimal" autocomplete="off" id="cmG-${g.k}" value="${st[g.k] ?? ""}" ${N.subOn ? 'readonly placeholder="nhập đủ điểm thành phần"' : ""}></label>${subs}</div></div>`; }).join("") + `<div class="small" style="grid-column:1/-1"><b>Tổng điểm đồ án:</b> <span id="cmTotal">—</span> / 10</div>`
+    : `<label class="f">Điểm hội đồng (thang ${TTN_SCALE})<input type="text" inputmode="decimal" autocomplete="off" id="cmScore" value="${c.score ?? ""}"></label>`;
   modal(`<h3>${stage}</h3><div class="small muted">${esc(s.student.name)} · ${esc(s.student.mssv || "")} · ${esc(s.student.lop || "")}${s.sample ? " · dữ liệu mẫu, không được lưu" : ""}</div>
     <div class="form-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));max-height:56vh;overflow:auto;padding-right:4px">
       ${stageHtml}
@@ -2203,10 +2203,10 @@ function openCouncil(id){
     <p class="small muted" style="margin:0">Điểm, số phiếu và kết luận do hội đồng quyết định; ứng dụng chỉ ghi nhận, tính tổng, tỷ lệ đồng ý và so với đề nghị của mình.</p>
     <div class="btns" style="justify-content:flex-end"><button class="btn" type="button" id="cmCancel">Hủy</button><button class="btn primary" type="button" id="cmSave">Lưu</button></div>`);
   $("#cmCancel").onclick = closeModal;
-  const num = i => { const el = $("#" + i); if (!el) return null; const r = el.value.trim().replace(",", "."); return r === "" ? null : Number(r); };
-  const stageVals = () => Object.fromEntries(NT7_STAGES.map(g => { if (N.subOn){ const ps = N.sub[g.k].map((_, i) => num(`cmS-${g.k}-${i}`)); const any = ps.some(v => v != null); return [g.k, any ? Math.round(ps.reduce((a, v) => a + (v || 0), 0) * 100) / 100 : null]; } return [g.k, num("cmG-" + g.k)]; }));
+  const num = i => { const el = $("#" + i); if (!el) return null; if (el.validity && el.validity.badInput) return NaN; const r = el.value.trim().replace(",", "."); return r === "" ? null : Number(r); };
+  const stageVals = () => Object.fromEntries(NT7_STAGES.map(g => { if (N.subOn){ const ps = N.sub[g.k].map((_, i) => num(`cmS-${g.k}-${i}`)); const all = ps.every(v => v != null); return [g.k, all ? Math.round(ps.reduce((a, v) => a + (v || 0), 0) * 100) / 100 : null]; } return [g.k, num("cmG-" + g.k)]; }));
   const refresh = () => { if (!ttn) return; const v = stageVals(); if (N.subOn) NT7_STAGES.forEach(g => { $("#cmG-" + g.k).value = v[g.k] == null ? "" : v[g.k]; }); const all = NT7_STAGES.every(g => v[g.k] != null); $("#cmTotal").textContent = all ? fmtS(Math.round(NT7_STAGES.reduce((a, g) => a + v[g.k], 0) * 100) / 100) : "chưa đủ ba giai đoạn"; };
-  if (ttn){ $$("#modalBox input[type=number]").forEach(i => i.addEventListener("input", refresh)); refresh(); }
+  if (ttn){ $$("#modalBox input").forEach(i => i.addEventListener("input", refresh)); refresh(); }
   $("#cmSave").onclick = async () => {
     let score = null, stages = null, subs = null;
     if (ttn){
@@ -2215,7 +2215,7 @@ function openCouncil(id){
         if (N.subOn) for (let i = 0; i < N.sub[g.k].length; i++){ const x = num(`cmS-${g.k}-${i}`); if (x != null && (isNaN(x) || x < 0 || x > N.sub[g.k][i] + 1e-9)){ toast(`${NT7_SUB_NAMES[g.k][i]} phải từ 0 đến ${fmtS(N.sub[g.k][i])}`); return; } } }
       stages = NT7_STAGES.some(g => v[g.k] != null) ? v : null;
       if (stages && NT7_STAGES.every(g => v[g.k] != null)) score = Math.round(NT7_STAGES.reduce((a, g) => a + v[g.k], 0) * 100) / 100;
-      if (N.subOn && stages) subs = Object.fromEntries(NT7_STAGES.map(g => [g.k, N.sub[g.k].map((_, i) => num(`cmS-${g.k}-${i}`))]));
+      if (N.subOn && NT7_STAGES.some(g => N.sub[g.k].some((_, i) => num(`cmS-${g.k}-${i}`) != null))) subs = Object.fromEntries(NT7_STAGES.map(g => [g.k, N.sub[g.k].map((_, i) => num(`cmS-${g.k}-${i}`))]));
     } else {
       const sc = num("cmScore"); if (sc !== null && (isNaN(sc) || sc < 0 || sc > TTN_SCALE)){ toast("Điểm hội đồng phải từ 0 đến " + TTN_SCALE); return; } score = sc;
     }
@@ -2224,7 +2224,7 @@ function openCouncil(id){
     if (present !== null && (yes || 0) + (no || 0) + (blank || 0) > present){ toast("Tổng số phiếu vượt số thành viên có mặt"); return; }
     const vote = vals.every(v => v === null) ? null : {present:present || 0, yes:yes || 0, no:no || 0, blank:blank || 0};
     const rec = {score, stages, sub:subs, concl:$("#cmConcl").value, note:$("#cmNote").value.trim(), by:$("#cmBy").value.trim(), vote, at:Date.now()};
-    s.council = (score === null && !stages && !rec.concl && !rec.note && !vote) ? null : rec;
+    s.council = (score === null && !stages && !subs && !rec.concl && !rec.note && !vote) ? null : rec;
     if (!s.sample) await DB.put("submissions", s);
     closeModal(); toast("Đã lưu kết quả hội đồng");
     if (location.hash === "#ket-qua") renderReport(); else if (location.hash === "#phan-tich") renderAna(); else renderTtn();
@@ -3083,9 +3083,10 @@ function bind(){
   $("#btnTemplateTtn2").onclick = () => downloadTemplate(true).catch(err => toast("Không tạo được tệp mẫu: " + err.message));
   $("#cType").addEventListener("change", updateTarget);
   $("#saveTtn").onclick = () => { const n = id => Math.max(0, +$("#" + id).value || 0);
-    S.settings.ttn = {min:Math.min(TTN_SCALE, n("ttMin")), aiW:S.settings.ttn.aiW, aiC:S.settings.ttn.aiC, cpW:n("ttCpW"), cpC:Math.max(n("ttCpC"), n("ttCpW")), srcW:n("ttSrcW"), srcC:Math.max(n("ttSrcC"), n("ttSrcW")), confirmed:true};
-    lsSet("uah-lcht-settings", S.settings); renderAdmin(); toast("Đã lưu ngưỡng đồ án TTN 2026"); };
-  $("#saveNt7").onclick = () => { const g = +$("#nt7Gate").value; if (isNaN(g) || g < 0 || g > 1){ toast("Tỷ lệ cổng phải từ 0 đến 1"); return; }
+    const mv = $("#ttMin").value.trim().replace(",", "."), m = mv === "" || $("#ttMin").validity.badInput ? NaN : Number(mv); if (isNaN(m) || m < 0 || m > TTN_SCALE){ toast("Điểm tối thiểu phải là số từ 0 đến " + TTN_SCALE); return; }
+    S.settings.ttn = {min:m, aiW:S.settings.ttn.aiW, aiC:S.settings.ttn.aiC, cpW:n("ttCpW"), cpC:Math.max(n("ttCpC"), n("ttCpW")), srcW:n("ttSrcW"), srcC:Math.max(n("ttSrcC"), n("ttSrcW")), confirmed:true};
+    lsSet("uah-lcht-settings", S.settings); renderAdmin(); toast("Đã lưu ngưỡng đồ án TTN 2026"); renderTtn(); };
+  $("#saveNt7").onclick = () => { const gv = $("#nt7Gate").value.trim(), g = gv === "" || $("#nt7Gate").validity.badInput ? NaN : Number(gv.replace(",", ".")); if (isNaN(g) || g < 0 || g > 1){ toast("Tỷ lệ cổng phải từ 0 đến 1"); return; }
     const sub = {}; for (const st of NT7_STAGES){ sub[st.k] = NT7_SUB_NAMES[st.k].map((_, i) => Math.max(0, +$(`#nt7s-${st.k}-${i}`).value || 0)); const sum = Math.round(sub[st.k].reduce((a, b) => a + b, 0) * 1000) / 1000; if (Math.abs(sum - st.max) > 0.001){ toast(`Tổng điểm thành phần ${st.short} phải bằng ${fmtS(st.max)} (hiện ${fmtS(sum)})`); return; } }
     S.settings.nt7 = {gate:g, subOn:$("#nt7SubOn").checked, sub}; lsSet("uah-lcht-settings", S.settings); renderAdmin(); toast("Đã lưu cấu hình NT7"); renderTtn(); };
   $("#btnAnaCsv").onclick = exportAnaCsv;
