@@ -1,0 +1,12 @@
+{
+  "name": "uah-kiem-soat-lien-chinh-do-an",
+  "private": true,
+  "description": "Bộ kiểm thử tự động cho index.html (tính điểm NT7, xuất Word)",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "jszip": "3.10.1"
+  }
+}
