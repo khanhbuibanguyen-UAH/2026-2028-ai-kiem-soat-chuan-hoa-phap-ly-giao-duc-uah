@@ -1,0 +1,17 @@
+# Chạy: docker compose up -d --build   (xem README.md)
+services:
+  kgx:
+    build: .
+    image: kgx-qlda:latest
+    container_name: kgx-qlda
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /app/data
+      PORT: "3000"
+    ports:
+      # Chỉ mở cho máy chủ; Caddy hoặc Nginx nhận HTTPS ở cổng 443 rồi chuyển vào đây
+      - "127.0.0.1:${KGX_PORT:-3000}:3000"
+    volumes:
+      # Toàn bộ dữ liệu: kgx.sqlite (cơ sở dữ liệu), files/ (tệp hồ sơ), brand/ (logo tải lên)
+      - ./data:/app/data
