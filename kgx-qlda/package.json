@@ -1,0 +1,23 @@
+{
+  "name": "kgx-qlda",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KGX – Quản lý dự án, kiểm soát liên ngành từ thiết kế, thi công, hoàn thiện nội thất đến bàn giao đưa công trình vào sử dụng",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "@fontsource/montserrat": "5.3.1",
+    "busboy": "1.6.0",
+    "express": "5.3.0",
+    "jszip": "3.10.1",
+    "pdfjs-dist": "6.5.438"
+  }
+}
