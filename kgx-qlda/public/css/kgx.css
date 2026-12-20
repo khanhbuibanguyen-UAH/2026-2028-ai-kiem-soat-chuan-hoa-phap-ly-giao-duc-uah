@@ -43,11 +43,11 @@ svg.i { width: 1.1em; height: 1.1em; vertical-align: -.18em; fill: none; stroke:
 
 /* ---------- Header ---------- */
 .site-header { position: fixed; inset: 0 0 auto 0; height: var(--header-h); background: rgba(255, 255, 255, .97); border-bottom: 1px solid var(--border); z-index: 50; box-shadow: 0 1px 8px rgba(0, 0, 0, .04); }
-.site-header .bar { height: 100%; display: flex; align-items: center; gap: 18px; max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+.site-header .bar { height: 100%; display: flex; align-items: center; gap: 18px; max-width: 1600px; margin: 0 auto; padding: 0 20px; }
 .brand { display: flex; align-items: center; gap: 10px; line-height: 0; flex: none; }
 .brand img { height: 40px; width: auto; }
 .brand .brand-sub { line-height: 1.15; font-size: .68rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; max-width: 150px; }
-.main-nav { flex: 1; display: flex; justify-content: center; }
+.main-nav { flex: 1; min-width: 0; display: flex; justify-content: center; }
 .main-nav > ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; height: var(--header-h); align-items: stretch; }
 .main-nav > ul > li { position: relative; display: flex; align-items: center; }
 .main-nav > ul > li > a, .main-nav > ul > li > button { display: flex; align-items: center; gap: 4px; height: 100%; padding: 0 12px; font-weight: 600; font-size: .9rem; color: var(--heading); background: none; border: 0; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
@@ -60,6 +60,7 @@ svg.i { width: 1.1em; height: 1.1em; vertical-align: -.18em; fill: none; stroke:
 .user-chip { position: relative; }
 .user-chip > button { display: flex; align-items: center; gap: 8px; background: none; border: 1px solid var(--border); padding: 5px 10px 5px 5px; cursor: pointer; border-radius: 999px; font-size: .85rem; font-weight: 600; }
 .user-chip .av { width: 28px; height: 28px; border-radius: 50%; background: var(--tint); color: var(--primary); display: grid; place-items: center; font-weight: 700; font-size: .8rem; }
+.user-chip .nm { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .user-chip .menu { position: absolute; right: 0; top: calc(100% + 8px); background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow-hover); min-width: 230px; padding: 6px 0; display: none; z-index: 60; }
 .user-chip.open .menu { display: block; }
 .user-chip .menu .who { padding: 8px 16px 10px; border-bottom: 1px solid var(--border); font-size: .82rem; }
@@ -333,15 +334,21 @@ details.fold summary .hint { font-weight: 600; color: var(--muted); font-size: .
 .sel-proj select { max-width: 480px; }
 
 /* ---------- Đáp ứng ---------- */
-@media (max-width: 1240px) {
+/* Header: thu gọn menu trước khi chuyển sang nút burger để nút tài khoản luôn nằm trong màn hình */
+@media (max-width: 1680px) {
   .main-nav > ul > li > a, .main-nav > ul > li > button { padding: 0 8px; font-size: .84rem; }
   .brand .brand-sub { display: none; }
+  .site-header .bar { gap: 12px; }
+}
+@media (max-width: 1240px) {
   .folders-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1279px) {
   .main-nav, .header-actions .cta-top { display: none; }
   .burger { display: block; }
   .site-header .bar { justify-content: space-between; }
+}
+@media (max-width: 1023px) {
   .brand img { height: 34px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stats .s:nth-child(2) { border-right: 0; } .stats .s:nth-child(-n+2) { border-bottom: 1px solid var(--border); }

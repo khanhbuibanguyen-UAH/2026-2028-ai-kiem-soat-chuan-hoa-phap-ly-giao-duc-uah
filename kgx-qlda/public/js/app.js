@@ -32,7 +32,7 @@ function renderHeader(active) {
       : `<li class="${active === n.k ? "on" : ""}"><a href="${n.href}">${esc(n.t)}</a></li>`).join("")}</ul></nav>
     <div class="header-actions">
       ${S.me ? `${canImport() ? `<a class="btn primary sm cta-top" href="#/nhap">${icon("upload")}Nhập hồ sơ</a>` : ""}
-        <div class="user-chip" id="uchip"><button type="button" aria-haspopup="true" aria-expanded="false"><span class="av">${esc(initials(S.me.name))}</span><span class="nm">${esc(S.me.name.split(" ").slice(-1)[0])}</span>${icon("down")}</button>
+        <div class="user-chip" id="uchip"><button type="button" aria-haspopup="true" aria-expanded="false"><span class="av">${esc(initials(S.me.name))}</span><span class="nm" title="${esc(S.me.name)}">${esc(S.me.name)}</span>${icon("down")}</button>
         <div class="menu" role="menu"><div class="who"><b>${esc(S.me.name)}</b><div class="muted">${esc(S.me.email)}</div><div class="muted">${esc(S.meta ? S.meta.roles[S.me.role] : S.me.role)}</div></div>
         <button type="button" data-act="pw">${icon("lock")} Đổi mật khẩu</button><button type="button" data-act="out">${icon("logout")} Đăng xuất</button></div></div>`
       : `<a class="btn primary sm" href="#/dang-nhap">${icon("user")}Đăng nhập</a>`}
